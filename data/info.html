@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guia VPD</title>
+  <style>
+    :root {
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: #0f172a;
+      background: #f8fafc;
+      --card-bg: #ffffff;
+      --card-border: #e2e8f0;
+      --text-muted: #475569;
+    }
+    body { margin: 0; padding: 16px; }
+    .page { max-width: 960px; margin: 0 auto; }
+    h1 { margin: 0 0 12px 0; font-size: 24px; }
+    p { color: var(--text-muted); }
+    .card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: 0 12px 40px rgba(15, 23, 42, 0.08); }
+    ul { padding-left: 18px; color: var(--text-muted); font-size: 14px; }
+    li { margin: 6px 0; }
+    .link { color: #2563eb; text-decoration: none; font-weight: 600; }
+    .link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>Guia de VPD</h1>
+    <p>Resumen de rangos y acciones recomendadas por etapa.</p>
+
+    <div class="card">
+      <h3>Rangos por etapa (kPa)</h3>
+      <ul>
+        <li>🌱 Propagacion / Veg temprana: 0.40 - 0.80</li>
+        <li>🌿 Veg tardia / Flor temprana: 0.80 - 1.20</li>
+        <li>🌸 Flor media / tardia: 1.20 - 1.60</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Que hacer si el VPD no esta en rango</h3>
+      <ul>
+        <li>⬇️ VPD bajo: aumenta temperatura o reduce humedad.</li>
+        <li>⬆️ VPD alto: reduce temperatura o aumenta humedad.</li>
+        <li>✅ Dentro del rango: mantener condiciones; ajustes menores segun la etapa.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Consejos rapidos</h3>
+      <ul>
+        <li>Evita cambios bruscos de humedad; sube o baja en pasos pequenos.</li>
+        <li>Verifica ventilacion y circulacion de aire para estabilizar VPD.</li>
+        <li>Revisa calibracion del sensor si las lecturas parecen inconsistentes.</li>
+      </ul>
+    </div>
+
+    <p><a class="link" href="/">← Volver al monitor</a></p>
+  </div>
+</body>
+</html>

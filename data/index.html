@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Th-sens</title>
+  <style>
+    :root {
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: #0f172a;
+      background: radial-gradient(circle at 10% 20%, #eef2ff 0, transparent 25%),
+                  radial-gradient(circle at 90% 10%, #e0f2fe 0, transparent 20%),
+                  #f8fafc;
+      --card-bg: #ffffff;
+      --card-border: #e2e8f0;
+      --text-muted: #475569;
+      --primary: #2563eb;
+      --success: #16a34a;
+      --warn: #f59e0b;
+      --danger: #dc2626;
+      --shadow: 0 12px 40px rgba(15, 23, 42, 0.08);
+    }
+    body { margin: 0; padding: 16px; }
+    .page { max-width: 960px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    h1 { margin: 0; font-size: 24px; letter-spacing: -0.01em; }
+    .subtitle { color: var(--text-muted); margin: 4px 0 0 0; font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 14px; box-shadow: var(--shadow); }
+    .card.highlight { border-color: #bfdbfe; background: linear-gradient(180deg, #eff6ff, #ffffff); }
+    .eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 11px; color: var(--text-muted); margin: 0 0 6px 0; }
+    .big-value { font-size: 32px; font-weight: 700; display: flex; align-items: baseline; gap: 6px; }
+    .big-value small { font-size: 14px; color: var(--text-muted); }
+    .muted { color: var(--text-muted); font-size: 13px; margin: 4px 0; }
+    .row { display: flex; justify-content: space-between; align-items: center; margin: 4px 0; }
+    .label { font-size: 13px; color: var(--text-muted); }
+    .value { font-size: 20px; font-weight: 700; }
+    select { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: #fff; font-size: 14px; }
+    .badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid transparent; }
+    .badge.neutral { background: #e2e8f0; color: #0f172a; }
+    .badge.success { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+    .badge.warn { background: #fef9c3; color: #92400e; border-color: #fde68a; }
+    .badge.danger { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+    .status { font-size: 12px; color: var(--text-muted); }
+    .error { color: #b00020; }
+    ul { padding-left: 18px; color: var(--text-muted); font-size: 13px; margin: 6px 0; }
+    li { margin: 4px 0; }
+    .link { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div>
+        <h1>📊 Monitor VPD</h1>
+        <p class="subtitle">Seguimiento de temperatura, humedad y VPD por etapa</p>
+      </div>
+    </header>
+
+    <div class="card" style="margin-bottom:12px;">
+      <p class="eyebrow">Etapa objetivo 🌱</p>
+      <select id="stageSelect">
+        <option value="prop_early">🌱 Propagacion / Veg temprana</option>
+        <option value="lateveg_earlyflr">🌿 Veg tardia / Flor temprana</option>
+        <option value="mid_late_flr">🌸 Flor media / tardia</option>
+      </select>
+      <p class="muted" id="targetStageLabel">Etapa seleccionada: --</p>
+      <p class="muted" id="targetRange">Rango recomendado: --</p>
+      <p class="muted" id="saveStatus"></p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <p class="eyebrow">Ambiente</p>
+        <div class="row"><span class="label">Temperatura 🌡️</span><span id="temp" class="value">--.- °C</span></div>
+        <div class="row"><span class="label">Humedad 💧</span><span id="hum" class="value">--.- %</span></div>
+      </div>
+
+      <div class="card highlight">
+        <p class="eyebrow">Estado VPD 🎯</p>
+        <div class="row" style="align-items:flex-start; gap:8px;">
+          <div class="big-value"><span id="vpd">--.--</span><small>kPa</small></div>
+          <span id="vpdBadge" class="badge neutral">--</span>
+        </div>
+        <p class="muted" id="vpdStage">Etapa medida: --</p>
+        <p class="muted" id="vpdRelation">Estado: --</p>
+      </div>
+
+      <div class="card">
+        <p class="eyebrow">Sincronizacion ⏱️</p>
+        <p class="muted" id="status">Actualizando...</p>
+        <p class="muted" id="lastUpdated">Ultima actualizacion: --</p>
+      </div>
+
+      <div class="card">
+        <p class="eyebrow">Recomendacion</p>
+        <p class="muted" id="recommendation">--</p>
+        <p class="muted"><a class="link" href="/info.html">Ver guias y rangos detallados →</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
